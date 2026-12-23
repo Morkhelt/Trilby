@@ -1,7 +1,7 @@
 <h1 align="center">Trilby</h1>
 
 <p align="center">
-  <b>It's 1999 again, but your games still work.</b><br>
+  <b>It's 1999 again, but your computer still works.</b><br>
   A Mac OS 9-style Platinum desktop for Fedora and its relatives, Bazzite included.
 </p>
 
