@@ -50,9 +50,9 @@ body:
   - type: input
     id: version
     attributes:
-      label: ZacOS version
-      description: Zac menu ▸ About This Computer, or `dpkg -l zacos9` in a terminal.
-      placeholder: "1.9.4"
+      label: Trilby commit
+      description: Run `git rev-parse --short HEAD` in your Trilby folder.
+      placeholder: "58eac01"
     validations:
       required: true
   - type: textarea

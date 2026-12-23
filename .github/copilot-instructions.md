@@ -1,4 +1,6 @@
-# Copilot instructions for ZacOS 9
+# Copilot instructions for Trilby
+
+Trilby is a fork of ZacOS 9 for Fedora.
 
 The project's docs are the source of truth; follow them rather than anything
 remembered:

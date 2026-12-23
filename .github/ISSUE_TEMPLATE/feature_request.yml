@@ -1,5 +1,5 @@
 name: An idea
-description: Something ZacOS 9 could do, or do better.
+description: Something Trilby could do, or do better.
 labels: [enhancement]
 body:
   - type: textarea
@@ -13,4 +13,4 @@ body:
     id: mac
     attributes:
       label: How Mac OS 8 or 9 did it
-      description: If it had this, how it worked there. ZacOS follows it where it can.
+      description: If it had this, how it worked there. Trilby follows it where it can.

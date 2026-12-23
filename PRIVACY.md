@@ -1,15 +1,19 @@
 # Privacy
 
-**ZacOS 9 does not track you.** No telemetry, no analytics, no online
+**Trilby does not track you.** No telemetry, no analytics, no online
 account, no advertising ID, no device fingerprint. The project has no server
 that receives information about you, and it cannot count how many people run
-ZacOS 9.
+Trilby.
+
+Trilby is a fork of ZacOS 9 and keeps its privacy promise. The network features
+below are ZacOS 9's code, so where this page says "ZacOS", it means that code
+running in Trilby. The ones that use `apt` don't apply on Fedora.
 
 This is a project rule, not a setting. It is enforced in review and by a
 test (`tests/privacy/test_no_tracking.py`), and the whole source is
 GPL-3.0-or-later for anyone to check.
 
-## What ZacOS never does
+## What Trilby never does
 
 - No telemetry, usage statistics, analytics, crash uploads or "phone home".
 - No online account, sign-in, licence check or activation.
@@ -30,7 +34,7 @@ indexes, clipboard, themes, sounds and screen captures stay local. They are
 readable by you and by root on your computer, like any desktop's files; they
 are not sent to us.
 
-## When ZacOS uses the network
+## When Trilby uses the network
 
 | Feature | When it connects | What it contacts | What it sends |
 |---|---|---|---|
@@ -53,15 +57,17 @@ Two things are worth saying plainly:
 - GitHub, your search engine and your Linux distribution see your IP address
   and the request, as any web request is seen. That is the network working.
   ZacOS does not proxy those requests and does not add an identifier to them.
-- Debian's own services (package updates, time sync) and programs you install
-  are outside ZacOS's control. The ISO is Debian, so Debian's privacy choices
-  apply to those parts too.
+- Your system's own services (package updates, time sync) and programs you
+  install are outside Trilby's control. Fedora's privacy choices, or those of
+  whichever system you run, apply to those parts.
+- Software Update still checks ZacOS 9's releases on GitHub, because Trilby has
+  no releases of its own yet.
 
 ## Why there is no "anonymous usage" ping
 
 Even an anonymous ping would let the project count installs. We don't want
 that, and you shouldn't have to trust a promise that the ping is anonymous.
-ZacOS therefore has no telemetry endpoint at all.
+Trilby therefore has no telemetry endpoint at all.
 
 ## In the source
 
@@ -91,6 +97,6 @@ and covered by the privacy test. See [CONTRIBUTING.md](CONTRIBUTING.md).
 ## Reporting a privacy problem
 
 Open an issue at
-<https://github.com/chromasystemprofessional/Zac-OS-9/issues>, or use the
+<https://github.com/Morkhelt/Trilby/issues>, or use the
 repository's private vulnerability reporting for anything sensitive. Do not
 put personal data in a public issue. See [SECURITY.md](SECURITY.md).

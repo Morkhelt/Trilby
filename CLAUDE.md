@@ -1,4 +1,7 @@
-# CLAUDE.md — ZacOS 9
+# CLAUDE.md — Trilby
+
+Trilby is a fork of ZacOS 9 for Fedora. Pages in `docs/` are ZacOS 9's and
+describe Debian. Keep the `zacos9-` program names, so its updates merge cleanly.
 
 The project's own docs are the source of truth, for people and agents alike:
 building, running, testing, code style and the hard rules are in
@@ -28,10 +31,11 @@ What's below is only what's particular to working as an agent.
 8. When a task changes what's true about the project (something finished,
    started, put on hold or found missing), update PROJECT_STATUS.md. It's the
    current state, not a log: no "what I did" rows.
-9. **Never rebuild the ISO to test a change**: use `scripts/dev-boot.sh`. The
-   ISO is built only when asked for.
+9. **Test in a window** with `scripts/run-trilby.sh`. The ISO, package and
+   `scripts/dev-boot.sh` tooling is for Debian only.
 10. Never run a nested or headless desktop on the user's own session bus or
-    home folder (tests/disksetup/stage.py shows how to isolate one).
+    home folder (`scripts/run-trilby.sh` and `tests/disksetup/stage.py` show how
+    to isolate one).
 
 ## Agent / subagent policy
 

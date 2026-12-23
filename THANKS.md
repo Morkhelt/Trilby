@@ -1,5 +1,11 @@
 # Thanks
 
+> **Trilby is built on ZacOS 9,** and this is ZacOS 9's own thank-you page, kept
+> as its author wrote it. "I" and "one-person project" below mean ZacOS 9. To
+> change something about your name here, please ask
+> [ZacOS 9](https://github.com/chromasystemprofessional/Zac-OS-9/issues), or
+> [Trilby](https://github.com/Morkhelt/Trilby/issues) for this copy.
+
 ZacOS 9 is a one-person project with a lot of help from other people. This page
 is the record of that help. If your name is here and you would rather it were
 not, open an issue and I will remove it.

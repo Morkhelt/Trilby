@@ -10,8 +10,9 @@
 
 ## Not checked
 
-<!-- What you couldn't try: real hardware, another screen setup, an upgrade from an older version… Write "nothing" if so. -->
+<!-- What you couldn't try: real hardware, another screen setup, a real install instead of a container… Write "nothing" if so. -->
 
+- [ ] Says which system it was tested on (Fedora 44, Bazzite, a container…)
 - [ ] Tests added or updated where a test can show it
 - [ ] Docs updated (`docs/`, ZacOS Help) if this changes what they say
 - [ ] `tests/baseline/installed-files.txt` updated if files are installed or removed

@@ -1,9 +1,24 @@
-# How ZacOS 9 fits together
+# How Trilby fits together
 
-ZacOS 9 is a desktop for Debian 13: a Wayland compositor that draws the Mac OS
-8 and 9 look, a set of programs that make up the desktop (the menu bar, the
-Sniffer, the control panels…), and small root helpers that change the system
-for them. This page is the map; each part has its own page in [`docs/`](docs/).
+Trilby is a desktop for Fedora, forked from
+[ZacOS 9](https://github.com/chromasystemprofessional/Zac-OS-9): a Wayland
+compositor that draws the Mac OS 8 and 9 look, a set of programs that make up
+the desktop (the menu bar, the Sniffer, the control panels…), and small root
+helpers that change the system for them. This page is the map; each part has its
+own page in [`docs/`](docs/).
+
+The code is still laid out the way ZacOS 9 lays it out, and its programs keep
+their `zacos9-` names, so ZacOS 9's updates are easy to bring in.
+
+**What differs on Fedora:**
+
+- **Only the user session has been run so far,** from the build folder with
+  `scripts/run-trilby.sh`. The root helpers, the login window and the packages
+  below haven't been set up on Fedora yet.
+- **Installing programs goes through Flathub.** Everything that uses `apt` or
+  `dpkg` is ZacOS 9's and only works on Debian: parts of `shell/store/`,
+  `shell/update/`, `system/appstore/` and `system/installer/`.
+- **The pages in `docs/` are ZacOS 9's** and describe Debian.
 
 ## The processes
 
@@ -23,7 +38,7 @@ flowchart TB
         helpers["helpers in /usr/libexec/zacos9<br/><i>accounts/ appstore/ disks/ home/ installer/<br/>memory/ modules/ setup/ sharing/ startupdisk/</i>"]
     end
     subgraph system["The system's own services"]
-        services["UDisks2, NetworkManager, BlueZ,<br/>accountsservice, CUPS, logind, apt"]
+        services["UDisks2, NetworkManager, BlueZ,<br/>accountsservice, CUPS, logind,<br/>Flatpak (apt on Debian)"]
     end
     wm -- starts --> menubar & finder & collar
     wm -- starts when needed --> lock
@@ -56,9 +71,10 @@ password). Each checks its arguments itself: it trusts nothing from the
 program that ran it. A program run from a build tree uses the source tree's
 copy instead (`sourceTreePath()`).
 
-**Everything else** is Debian: UDisks2 for disks, NetworkManager, BlueZ,
-accountsservice, CUPS, logind, apt. ZacOS programs talk to them over D-Bus
-rather than reimplementing them.
+**Everything else** is the system's own: UDisks2 for disks, NetworkManager,
+BlueZ, accountsservice, CUPS and logind. The desktop's programs talk to them over
+D-Bus rather than reimplementing them. Software runs `flatpak` for Flathub, and
+`apt` on Debian.
 
 ## How they talk
 
@@ -94,7 +110,7 @@ rather than reimplementing them.
 | What nearly every desktop program uses: window hints to `zacos9-wm` (`platinumshell`), the alert box, drawing Platinum images in Qt (`pixels.h`), Shut Down and Restart (`power`) | `shell/common/` (`libzacos9-shell`) | |
 | A control panel | `shell/panels/`, a file each (`mouse.cpp`, `sound.cpp`…; `panelregistry.h` says how to add one) | e.g. [Bluetooth](docs/bluetooth.md), [Memory](docs/memory.md) |
 | Appearance: themes, themes editor, desktop patterns, sound sets | `shell/panels/appearance.cpp`, `shell/panels/themeeditor.cpp` | [Themes and sound sets](docs/themes.md) |
-| Software (installing programs), Software Update | `shell/store/`, `shell/update/`; `system/appstore/` | [Software](docs/appstore.md), [Updates](docs/updates.md) |
+| Software (installing programs), Software Update | `shell/store/`, `shell/update/`; `system/appstore/` | Flathub works on Fedora; the rest is for Debian. [Software](docs/appstore.md), [Updates](docs/updates.md) |
 | The installer, Disk Setup | `shell/installer/`, `shell/disksetup/`; `system/installer/` | [Installer](docs/installer.md) |
 | A person's home folder on another disk | `system/home/`; the Users panel's **Home Folder…** (`shell/panels/users.cpp`) | [Home on another disk](docs/home-disk.md) |
 | File sharing, networking with Macs and Windows | `shell/network/`, `network/afp/`; `system/sharing/` | [Networking](docs/network.md) |
@@ -109,7 +125,8 @@ rather than reimplementing them.
 | Hardware quirks | `hardware/` | [Hardware](docs/hardware.md) |
 | ZacOS Help | `share/zacos9/help/` | |
 | The interface's language (message catalogs, translations) | `po/`, `lib/i18n.c`, `shell/common/tr.h` | [Languages](docs/i18n.md) |
-| Packages, the ISO, CI | `debian/`, `packaging/`, `iso/`, `.github/` | [Packaging](docs/packaging.md) |
+| Packages, the ISO, CI | `debian/`, `packaging/`, `iso/`, `.github/` | All for Debian; Trilby has no Fedora packages yet. [Packaging](docs/packaging.md) |
+| Running it in a window on Fedora | `scripts/run-trilby.sh` | Its own home folder and message bus. [Contributing](CONTRIBUTING.md#run-it) |
 
 ## The rest of the tree
 
@@ -119,9 +136,9 @@ rather than reimplementing them.
 | `system/` | The root helpers, each with its polkit policy and rules. |
 | `scripts/` | Build, run, package, ISO, VM and release scripts. |
 | `tools/` | Developer tools: icon and font builders, a scripted pointer for tests (`vptr`), screenshot helpers. |
-| `docs/` | A page per part, and the [roadmap](docs/ROADMAP.md). |
+| `docs/` | A page per part, and ZacOS 9's [roadmap](docs/ROADMAP.md). |
 | `protocols/` | The Wayland protocol files above. |
 
-Folders that are **never** part of ZacOS: `build/` (yours), `macos/`,
+Folders that are **never** part of Trilby: `build/` (yours), `macos/`,
 `uploads/` and `tools/measure/figs/` (Apple reference material, never
 committed or shipped), and `emulation/SheepShaver/` (upstream code).
