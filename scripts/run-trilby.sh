@@ -6,3 +6,4 @@ export HOME="$HOME/trilby-home"
 mkdir -p "$HOME"
 unset XDG_DATA_HOME XDG_CONFIG_HOME XDG_CACHE_HOME XDG_STATE_HOME
 exec dbus-run-session -- scripts/run-nested.sh "$@"
+export WLR_RENDERER="${WLR_RENDERER:-gles2}"
