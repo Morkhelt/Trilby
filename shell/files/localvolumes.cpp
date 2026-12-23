@@ -525,6 +525,7 @@ std::vector<LocalVolume> localVolumes() {
 	 * /, /boot, pseudo filesystems, snap packages and file bind mounts
 	 * are not disks. */
 	const QString rootDevice = QStorageInfo(QStringLiteral("/")).device();
+	const QString homeDevice = QStorageInfo(QDir::homePath()).device();
 	for (const QStorageInfo &storage : QStorageInfo::mountedVolumes()) {
 		if (!storage.isValid() || !storage.isReady()) {
 			continue;
@@ -537,7 +538,7 @@ std::vector<LocalVolume> localVolumes() {
 			continue;
 		}
 		const QString device = storage.device();
-		if (!device.startsWith("/dev/") || device == rootDevice) {
+		if (!device.startsWith("/dev/") || device == rootDevice || device == homeDevice) {
 			continue;
 		}
 		bool shown = false;
