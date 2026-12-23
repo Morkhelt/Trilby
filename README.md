@@ -153,6 +153,8 @@ The Fedora port is by [Morkhelt](https://github.com/Morkhelt).
 
 GPL-3.0-or-later, the same as ZacOS 9.
 
+Trilby is a modified version of ZacOS 9, changed by Morkhelt since December 2026.
+
 Trilby is an independent project. It isn't affiliated with or endorsed by
 ZacOS 9, the Fedora Project, Red Hat, Bazzite or Apple. Fedora is a trademark of
 Red Hat, Inc. Apple, Mac, Mac OS and Macintosh are trademarks of Apple Inc. No
