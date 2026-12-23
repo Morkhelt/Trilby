@@ -92,7 +92,7 @@ sudo meson install -C build
 **4. Build and run Trilby**
 
 ```sh
-git clone https://github.com/Morkhelt/Trillby.git ~/trilby
+git clone https://github.com/Morkhelt/Trilby.git ~/trilby
 cd ~/trilby
 scripts/run-trilby.sh
 ```
@@ -137,7 +137,7 @@ ZacOS 9 and still describe the Debian version.
 ## Bugs and ideas
 
 If something breaks on Fedora, open an
-[issue here](https://github.com/Morkhelt/Trillby/issues). Please don't report
+[issue here](https://github.com/Morkhelt/Trilby/issues). Please don't report
 Trilby's problems to ZacOS 9 unless they happen there too.
 
 ## Credits
